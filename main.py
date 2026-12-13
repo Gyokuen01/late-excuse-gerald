@@ -9,11 +9,14 @@ EXCUSE = (
 
 
 def main() -> None:
+    assert 1 <= len(EXCUSE) <= 200
+    assert "\n" not in EXCUSE
     output_dir = "/output"
     os.makedirs(output_dir, exist_ok=True)
     target = os.path.join(output_dir, "entry.txt")
     with open(target, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(EXCUSE + "\n")
+        handle.flush()
 
 
 if __name__ == "__main__":
